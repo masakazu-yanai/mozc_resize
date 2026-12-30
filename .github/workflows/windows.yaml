@@ -119,7 +119,7 @@ jobs:
           if-no-files-found: warn
 
   build_universal_on_x64:
-    if: false
+    if: ${{ false }}
     # https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md
     runs-on: windows-2025
     timeout-minutes: 120
@@ -226,7 +226,7 @@ jobs:
           if-no-files-found: warn
 
   build_on_arm64:
-    if: false
+    if: ${{ false }}
     # https://github.com/actions/runner-images/blob/main/images/windows/Windows11-Arm64-Readme.md
     runs-on: windows-11-arm
     timeout-minutes: 120
@@ -334,7 +334,7 @@ jobs:
           if-no-files-found: warn
 
   test_on_x64:
-    if: false
+    if: ${{ false }}
     # https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md
     runs-on: windows-2025
     timeout-minutes: 120
@@ -425,7 +425,7 @@ jobs:
           if-no-files-found: ignore
 
   test_on_arm64:
-    if: false
+    if: ${{ false }}
     # https://github.com/actions/runner-images/blob/main/images/windows/Windows11-Arm64-Readme.md
     runs-on: windows-11-arm
     timeout-minutes: 120
@@ -521,7 +521,7 @@ jobs:
   # in other jobs. Another approach would be to use "needs:".
   # https://docs.github.com/en/actions/using-jobs/using-jobs-in-a-workflow
   cache_deps_on_x64:
-    if: false
+    if: ${{ false }}
     # https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md
     runs-on: windows-2025
     timeout-minutes: 15
@@ -556,7 +556,7 @@ jobs:
   # in other jobs. Another approach would be to use "needs:".
   # https://docs.github.com/en/actions/using-jobs/using-jobs-in-a-workflow
   cache_deps_on_arm64:
-  　if: false
+  　if: ${{ false }}
     # https://github.com/actions/runner-images/blob/main/images/windows/Windows11-Arm64-Readme.md
     runs-on: windows-11-arm
     timeout-minutes: 15
