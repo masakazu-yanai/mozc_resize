@@ -126,6 +126,11 @@ void WindowManager::HideAllWindows() {
 void WindowManager::UpdateLayout(const commands::RendererCommand& command) {
   typedef mozc::commands::RendererCommand::ApplicationInfo ApplicationInfo;
 
+  // フォントサイズ倍率を設定
+  text_renderer_->SetFontSizeRates(
+      command.candidate_font_size_rate(),
+      command.infolist_font_size_rate());
+    
   // Hide all UI elements if |command.visible()| is false.
   if (!command.visible()) {
     cascading_window_->ShowWindow(SW_HIDE);
