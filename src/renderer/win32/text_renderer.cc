@@ -134,7 +134,7 @@ LOGFONT GetLogFont(TextRenderer::FONT_TYPE type, uint32_t dpi) {
   // TODO(horo): Not only infolist fonts but also candidate fonts
   //             should be created from RendererStyle
   // 用例用：フォントサイズ倍率（100% = 1.0）
-  constexpr float infolist_font_size_rate = 1.5f;
+  constexpr float infolist_font_size_rate = 2.0f;
 
   const RendererStyle style = GetScaledRendererStyle(dpi);
   const auto& infostyle = style.infolist_style();
