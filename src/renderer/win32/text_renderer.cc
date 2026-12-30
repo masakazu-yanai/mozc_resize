@@ -271,6 +271,21 @@ class DirectWriteTextRenderer : public TextRenderer {
     }
   }
 
+  // フォント サイズ比率の設定
+  void SetFontSizeRates(
+      float candidate_font_size_rate,
+      float infolist_font_size_rate) override {
+    if (candidate_font_size_rate_ == candidate_font_size_rate &&
+        infolist_font_size_rate_ == infolist_font_size_rate) {
+      return;
+    }
+
+    candidate_font_size_rate_ = candidate_font_size_rate;
+    infolist_font_size_rate_ = infolist_font_size_rate;
+
+    OnThemeChanged();
+  }
+
   void OnDpiChanged(uint32_t dpi) override {
     if (dpi == dpi_) {
       return;
@@ -463,6 +478,10 @@ class DirectWriteTextRenderer : public TextRenderer {
   wil::com_ptr_nothrow<IDWriteGdiInterop> dwrite_interop_;
   std::vector<RenderInfo> render_info_;
   uint32_t dpi_;
+
+  // フォント サイズ倍率
+  float candidate_font_size_rate_ = 2.0f;
+  float infolist_font_size_rate_ = 2.0f;
 };
 
 }  // namespace
