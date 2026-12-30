@@ -157,4 +157,8 @@ message RendererCommand {
   }
 
   optional ApplicationInfo application_info = 5;
+
+  // 候補・用例 フォント サイズ比率
+  optional float candidate_font_size_rate = 4000 [default = 2.0];
+  optional float infolist_font_size_rate = 4001 [default = 2.0];
 }
