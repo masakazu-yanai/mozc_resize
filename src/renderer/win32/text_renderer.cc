@@ -78,7 +78,8 @@ COLORREF GetTextColor(TextRenderer::FONT_TYPE type, uint32_t dpi) {
     case TextRenderer::FONTSET_SHORTCUT:
       return ToColorRef(style.shortcut_style().foreground_color());
     case TextRenderer::FONTSET_CANDIDATE:
-      return ToColorRef(style.candidate_style().foreground_color());
+//      return ToColorRef(style.candidate_style().foreground_color());
+      return RGB(255, 0, 0);
     case TextRenderer::FONTSET_DESCRIPTION:
       return ToColorRef(style.description_style().foreground_color());
     case TextRenderer::FONTSET_FOOTER_INDEX:
