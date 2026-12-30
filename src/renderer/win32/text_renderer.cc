@@ -100,11 +100,16 @@ COLORREF GetTextColor(TextRenderer::FONT_TYPE type, uint32_t dpi) {
   return RGB(0, 0, 0);
 }
 
-LOGFONT GetLogFont(TextRenderer::FONT_TYPE type, uint32_t dpi) {
+LOGFONT GetLogFont(
+    TextRenderer::FONT_TYPE type,
+    uint32_t dpi,
+    float candidate_font_size_rate, // 候補用：フォントサイズ倍率（100% = 1.0）
+    float infolist_font_size_rate   // 用例用：フォントサイズ倍率（100% = 1.0）
+) {
   LOGFONT font = GetMessageBoxLogFont(dpi);
 
   // 候補用：フォントサイズ倍率（100% = 1.0）
-  constexpr float candidate_font_size_rate = 2.0f;
+  //constexpr float candidate_font_size_rate = 2.0f;
 
   // 候補用：フォントサイズ倍率適用
   font.lfHeight = static_cast<LONG>(font.lfHeight * candidate_font_size_rate);```
@@ -134,7 +139,7 @@ LOGFONT GetLogFont(TextRenderer::FONT_TYPE type, uint32_t dpi) {
   // TODO(horo): Not only infolist fonts but also candidate fonts
   //             should be created from RendererStyle
   // 用例用：フォントサイズ倍率（100% = 1.0）
-  constexpr float infolist_font_size_rate = 2.0f;
+  //constexpr float infolist_font_size_rate = 2.0f;
 
   const RendererStyle style = GetScaledRendererStyle(dpi);
   const auto& infostyle = style.infolist_style();
@@ -250,7 +255,9 @@ class DirectWriteTextRenderer : public TextRenderer {
 
     for (size_t i = 0; i < SIZE_OF_FONT_TYPE; ++i) {
       const auto font_type = static_cast<FONT_TYPE>(i);
-      const auto& log_font = GetLogFont(font_type, dpi_);
+      const auto& log_font = GetLogFont(font_type, dpi_,
+        candidate_font_size_rate_,  // 候補用：フォントサイズ倍率
+        infolist_font_size_rate_);  // 用例用：フォントサイズ倍率
       render_info_[i].color = GetTextColor(font_type, dpi_);
       render_info_[i].format = CreateFormat(log_font);
       render_info_[i].format_to_render = CreateFormat(log_font);
