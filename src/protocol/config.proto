@@ -375,4 +375,14 @@ message Config {
   reserved "hangul_config";
   reserved 999;
   reserved "chewing_config";
+
+  //////////////////////////////////////////////////////////////
+  //
+  // 追加設定 (4000-4100)
+  //
+  // 候補 フォント サイズ比率
+  optional float candidate_font_size_rate = 4000 [default = 2.0];
+
+  // 用例 フォント サイズ比率
+  optional float infolist_font_size_rate = 4001 [default = 2.0];
 }
