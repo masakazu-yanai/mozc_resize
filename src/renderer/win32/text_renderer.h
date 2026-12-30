@@ -84,6 +84,12 @@ class TextRenderer {
   // Updates font cache.
   virtual void OnThemeChanged() = 0;
 
+  // フォントサイズ用追加
+  // Sets font size rates and updates font cache.
+  virtual void SetFontSizeRates(
+      float candidate_font_size_rate,
+      float infolist_font_size_rate) = 0;
+
   // If |dpi| differs from the previously seen DPI, updates the stored DPI
   // and rebuilds the font cache. No-op otherwise.
   virtual void OnDpiChanged(uint32_t dpi) = 0;
