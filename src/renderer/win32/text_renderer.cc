@@ -105,14 +105,16 @@ LOGFONT GetLogFont(TextRenderer::FONT_TYPE type, uint32_t dpi) {
 
   switch (type) {
     case TextRenderer::FONTSET_SHORTCUT: {
-      font.lfHeight += (font.lfHeight > 0 ? 3 : -3);
+//      font.lfHeight += (font.lfHeight > 0 ? 3 : -3);
+      font.lfHeight = -50;
       font.lfWeight = FW_BOLD;
       return font;
     }
     case TextRenderer::FONTSET_CANDIDATE: {
 //      font.lfHeight += (font.lfHeight > 0 ? 3 : -3);
 //      font.lfHeight += (font.lfHeight > 0 ? 6 : -6);
-      font.lfHeight += (font.lfHeight > 0 ? 30 : -30);
+//      font.lfHeight = (font.lfHeight > 0 ? 30 : -30);
+      font.lfHeight = -60;
       font.lfWeight = FW_NORMAL;
       return font;
     }
@@ -120,6 +122,8 @@ LOGFONT GetLogFont(TextRenderer::FONT_TYPE type, uint32_t dpi) {
     case TextRenderer::FONTSET_FOOTER_INDEX:
     case TextRenderer::FONTSET_FOOTER_LABEL:
     case TextRenderer::FONTSET_FOOTER_SUBLABEL: {
+//
+      font.lfHeight = -40;
       font.lfWeight = FW_NORMAL;
       return font;
     }
