@@ -110,7 +110,8 @@ LOGFONT GetLogFont(TextRenderer::FONT_TYPE type, uint32_t dpi) {
       return font;
     }
     case TextRenderer::FONTSET_CANDIDATE: {
-      font.lfHeight += (font.lfHeight > 0 ? 3 : -3);
+//      font.lfHeight += (font.lfHeight > 0 ? 3 : -3);
+      font.lfHeight += (font.lfHeight > 0 ? 6 : -6);
       font.lfWeight = FW_NORMAL;
       return font;
     }
