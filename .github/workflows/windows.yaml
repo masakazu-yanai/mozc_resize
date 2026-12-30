@@ -315,6 +315,7 @@ jobs:
         working-directory: .\src
         env:
           ANDROID_NDK_HOME: ""
+          MOZC_VERSION: "3.35.6355.0"
         run: |
           # Prebuilt protoc is not available for Windows Arm64; disable it to build protoc_minimal instead of full protoc.
           bazelisk build package --config release_build `
