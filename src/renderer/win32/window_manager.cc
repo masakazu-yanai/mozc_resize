@@ -128,8 +128,8 @@ void WindowManager::UpdateLayout(const commands::RendererCommand& command) {
 
   // フォントサイズ倍率を設定
   text_renderer_->SetFontSizeRates(
-      command.candidate_font_size_rate(),
-      command.infolist_font_size_rate());
+    command.candidate_font_size_rate(),
+    command.infolist_font_size_rate());
     
   // Hide all UI elements if |command.visible()| is false.
   if (!command.visible()) {
