@@ -103,9 +103,11 @@ COLORREF GetTextColor(TextRenderer::FONT_TYPE type, uint32_t dpi) {
 LOGFONT GetLogFont(TextRenderer::FONT_TYPE type, uint32_t dpi) {
   LOGFONT font = GetMessageBoxLogFont(dpi);
 
-  // フォントサイズ倍率（100% = 1.0）
-  constexpr float font_size_rate = 2.0f;
-  font.lfHeight = static_cast<LONG>(font.lfHeight * font_size_rate);
+  // 候補用：フォントサイズ倍率（100% = 1.0）
+  constexpr float candidate_font_size_rate = 2.0f;
+
+  // 候補用：フォントサイズ倍率適用
+  font.lfHeight = static_cast<LONG>(font.lfHeight * candidate_font_size_rate);```
 
   switch (type) {
     case TextRenderer::FONTSET_SHORTCUT: {
@@ -131,19 +133,31 @@ LOGFONT GetLogFont(TextRenderer::FONT_TYPE type, uint32_t dpi) {
 
   // TODO(horo): Not only infolist fonts but also candidate fonts
   //             should be created from RendererStyle
+  // 用例用：フォントサイズ倍率（100% = 1.0）
+  constexpr float infolist_font_size_rate = 1.5f;
+
   const RendererStyle style = GetScaledRendererStyle(dpi);
   const auto& infostyle = style.infolist_style();
   switch (type) {
     case TextRenderer::FONTSET_INFOLIST_CAPTION: {
       font.lfHeight = -infostyle.caption_style().font_size();
+
+      // 用例用：フォントサイズ倍率適用
+      font.lfHeight = static_cast<LONG>(font.lfHeight * infolist_font_size_rate);
       return font;
     }
     case TextRenderer::FONTSET_INFOLIST_TITLE: {
       font.lfHeight = -infostyle.title_style().font_size();
+
+      // 用例用：フォントサイズ倍率適用
+      font.lfHeight = static_cast<LONG>(font.lfHeight * infolist_font_size_rate);
       return font;
     }
     case TextRenderer::FONTSET_INFOLIST_DESCRIPTION: {
       font.lfHeight = -infostyle.description_style().font_size();
+
+      // 用例用：フォントサイズ倍率適用
+      font.lfHeight = static_cast<LONG>(font.lfHeight * infolist_font_size_rate);
       return font;
     }
     default:
