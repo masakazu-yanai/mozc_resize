@@ -53,6 +53,7 @@
 #include "win32/tip/tip_text_service.h"
 #include "win32/tip/tip_thread_context.h"
 #include "win32/tip/tip_ui_element_manager.h"
+#include "config/config_handler.h"
 
 namespace mozc {
 namespace win32 {
@@ -326,6 +327,11 @@ void UpdateCommand(TipTextService* text_service, ITfContext* context,
                    bool* no_layout) {
   command->Clear();
   command->set_type(RendererCommand::UPDATE);
+
+  // フォント サイズ比率を追加
+  const auto config = ::mozc::config::ConfigHandler::GetSharedConfig();
+  command->set_candidate_font_size_rate(config->candidate_font_size_rate());
+  command->set_infolist_font_size_rate(config->infolist_font_size_rate());
 
   TipPrivateContext* private_context = text_service->GetPrivateContext(context);
   if (private_context != nullptr) {
