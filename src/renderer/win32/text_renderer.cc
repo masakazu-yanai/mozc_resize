@@ -78,8 +78,7 @@ COLORREF GetTextColor(TextRenderer::FONT_TYPE type, uint32_t dpi) {
     case TextRenderer::FONTSET_SHORTCUT:
       return ToColorRef(style.shortcut_style().foreground_color());
     case TextRenderer::FONTSET_CANDIDATE:
-//      return ToColorRef(style.candidate_style().foreground_color());
-      return RGB(255, 0, 0);
+      return ToColorRef(style.candidate_style().foreground_color());
     case TextRenderer::FONTSET_DESCRIPTION:
       return ToColorRef(style.description_style().foreground_color());
     case TextRenderer::FONTSET_FOOTER_INDEX:
@@ -104,18 +103,18 @@ COLORREF GetTextColor(TextRenderer::FONT_TYPE type, uint32_t dpi) {
 LOGFONT GetLogFont(TextRenderer::FONT_TYPE type, uint32_t dpi) {
   LOGFONT font = GetMessageBoxLogFont(dpi);
 
+  // フォントサイズ倍率（100% = 1.0）
+  constexpr float font_size_rate = 2.0f;
+  font.lfHeight = static_cast<LONG>(font.lfHeight * font_size_rate);
+
   switch (type) {
     case TextRenderer::FONTSET_SHORTCUT: {
-//      font.lfHeight += (font.lfHeight > 0 ? 3 : -3);
-      font.lfHeight = -50;
+      font.lfHeight += (font.lfHeight > 0 ? 3 : -3);
       font.lfWeight = FW_BOLD;
       return font;
     }
     case TextRenderer::FONTSET_CANDIDATE: {
-//      font.lfHeight += (font.lfHeight > 0 ? 3 : -3);
-//      font.lfHeight += (font.lfHeight > 0 ? 6 : -6);
-//      font.lfHeight = (font.lfHeight > 0 ? 30 : -30);
-      font.lfHeight = -60;
+      font.lfHeight += (font.lfHeight > 0 ? 3 : -3);
       font.lfWeight = FW_NORMAL;
       return font;
     }
@@ -123,8 +122,6 @@ LOGFONT GetLogFont(TextRenderer::FONT_TYPE type, uint32_t dpi) {
     case TextRenderer::FONTSET_FOOTER_INDEX:
     case TextRenderer::FONTSET_FOOTER_LABEL:
     case TextRenderer::FONTSET_FOOTER_SUBLABEL: {
-//
-      font.lfHeight = -40;
       font.lfWeight = FW_NORMAL;
       return font;
     }
