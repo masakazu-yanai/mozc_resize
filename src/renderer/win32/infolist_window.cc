@@ -149,6 +149,12 @@ Size InfolistWindow::DoPaint(HDC dc) {
   const RendererStyle::InfolistStyle& infostyle = style_->infolist_style();
   const InformationList& usages = candidate_window_->usages();
 
+  // 比率と横幅の計算
+  const float rate = text_renderer_->GetInfolistFontSizeRate();
+  const int window_width = static_cast<int>(
+      infostyle.window_width() * (rate > 1.0f ? rate : 1.0f));
+
+
   int ypos = infostyle.window_border();
 
   if ((dc != nullptr) && infostyle.has_caption_string()) {
@@ -156,7 +162,8 @@ Size InfolistWindow::DoPaint(HDC dc) {
     const int caption_height = infostyle.caption_height();
     const Rect backgrounnd_rect(
         infostyle.window_border(), ypos,
-        infostyle.window_width() - infostyle.window_border() * 2,
+//        infostyle.window_width() - infostyle.window_border() * 2,
+        window_width - infostyle.window_border() * 2,   // 横幅を変数に変更
         caption_height);
     const CRect background_crect(
         backgrounnd_rect.Left(), backgrounnd_rect.Top(),
@@ -171,7 +178,8 @@ Size InfolistWindow::DoPaint(HDC dc) {
         infostyle.window_border() + infostyle.caption_padding() +
             caption_style.left_padding(),
         ypos + infostyle.caption_padding(),
-        infostyle.window_width() - infostyle.window_border() * 2,
+//        infostyle.window_width() - infostyle.window_border() * 2,
+        window_width - infostyle.window_border() * 2,   // 横幅を変数に変更
         caption_height);
     const std::wstring caption_str =
         mozc::win32::Utf8ToWide(infostyle.caption_string());
@@ -182,32 +190,38 @@ Size InfolistWindow::DoPaint(HDC dc) {
   ypos += infostyle.caption_height();
 
   for (int i = 0; i < usages.information_size(); ++i) {
-    Size size = DoPaintRow(dc, i, ypos);
+//    Size size = DoPaintRow(dc, i, ypos);
+    Size size = DoPaintRow(dc, i, ypos, window_width);    // 引数の横幅を追加
     ypos += size.height;
   }
   ypos += infostyle.window_border();
 
   if (dc != nullptr) {
-    const CRect rect(0, 0, infostyle.window_width(), ypos);
+//    const CRect rect(0, 0, infostyle.window_width(), ypos);
+    const CRect rect(0, 0, window_width, ypos);   // 横幅を変数に変更
     ::SetDCBrushColor(
         dc, RGB(infostyle.border_color().r(), infostyle.border_color().g(),
                 infostyle.border_color().b()));
     ::FrameRect(dc, &rect, static_cast<HBRUSH>(::GetStockObject(DC_BRUSH)));
   }
 
-  return Size(style_->infolist_style().window_width(), ypos);
+//  return Size(style_->infolist_style().window_width(), ypos);
+  return Size(window_width, ypos);    // 横幅を変数に変更
 }
 
-Size InfolistWindow::DoPaintRow(HDC dc, int row, int ypos) {
+// 引数に window_width を追加
+Size InfolistWindow::DoPaintRow(HDC dc, int row, int ypos, int window_width) {
   const RendererStyle::InfolistStyle& infostyle = style_->infolist_style();
   const InformationList& usages = candidate_window_->usages();
   const RendererStyle::TextStyle& title_style = infostyle.title_style();
   const RendererStyle::TextStyle& desc_style = infostyle.description_style();
   const int title_width =
-      infostyle.window_width() - title_style.left_padding() -
+//      infostyle.window_width() - title_style.left_padding() -
+      window_width - title_style.left_padding() -   // 横幅を変数に変更
       title_style.right_padding() - infostyle.window_border() * 2 -
       infostyle.row_rect_padding() * 2;
-  const int desc_width = infostyle.window_width() - desc_style.left_padding() -
+//  const int desc_width = infostyle.window_width() - desc_style.left_padding() -
+  const int desc_width = window_width - desc_style.left_padding() -   // 横幅を変数に変更
                          desc_style.right_padding() -
                          infostyle.window_border() * 2 -
                          infostyle.row_rect_padding() * 2;
@@ -239,20 +253,23 @@ Size InfolistWindow::DoPaintRow(HDC dc, int row, int ypos) {
 
   const CRect title_back_crect(
       infostyle.window_border(), ypos,
-      infostyle.window_width() - infostyle.window_border(),
+//      infostyle.window_width() - infostyle.window_border(),
+      window_width - infostyle.window_border(),   // 横幅を変数に変更
       ypos + title_rect.size.height + infostyle.row_rect_padding());
 
   const CRect desc_back_crect(
       infostyle.window_border(),
       ypos + title_rect.size.height + infostyle.row_rect_padding(),
-      infostyle.window_width() - infostyle.window_border(),
+//      infostyle.window_width() - infostyle.window_border(),
+      window_width - infostyle.window_border(),   // 横幅を変数に変更
       ypos + title_rect.size.height + infostyle.row_rect_padding() +
           desc_rect.size.height + infostyle.row_rect_padding());
 
   if (usages.has_focused_index() && (row == usages.focused_index())) {
     const CRect selected_rect(
         infostyle.window_border(), ypos,
-        infostyle.window_width() - infostyle.window_border(),
+//        infostyle.window_width() - infostyle.window_border(),
+        window_width - infostyle.window_border(),   // 横幅を変数に変更
         ypos + title_rect.size.height + desc_rect.size.height +
             infostyle.row_rect_padding() * 2);
     FillSolidRect(dc, &selected_rect,

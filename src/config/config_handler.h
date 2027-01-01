@@ -93,6 +93,11 @@ class ConfigHandler {
   static Config::SessionKeymap GetDefaultKeyMap();
 
   static void FixupFilePermissionForWindows();
+
+   // メモリー内設定のフォント サイズ倍率を更新
+  static void UpdateFontSizeRates(
+      float candidate_font_size_rate,
+      float infolist_font_size_rate);
 };
 
 }  // namespace config

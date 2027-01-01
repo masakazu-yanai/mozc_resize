@@ -376,6 +376,22 @@
         <source>Reset to defaults</source>
         <translation>初期値に戻す</translation>
     </message>
+
+
+    <message>
+        <source>Extended</source>
+        <translation>拡張</translation>
+    </message>
+    <message>
+        <source>Candidate font size ratio</source>
+        <translation>候補 フォント サイズ比率</translation>
+    </message>
+    <message>
+        <source>Infolist font size ratio</source>
+        <translation>用例 フォント サイズ比率</translation>
+    </message>
+
+
 </context>
 <context>
     <name>GenericTableEditorDialog</name>

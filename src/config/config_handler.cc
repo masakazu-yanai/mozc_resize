@@ -158,6 +158,12 @@ class ConfigHandlerImpl final {
   std::shared_ptr<const Config> GetSharedDefaultConfig() const;
 
   void SetConfig(Config config);
+
+  // メモリー内設定のフォント サイズ倍率を更新
+  void UpdateFontSizeRates(
+      float candidate_font_size_rate,
+      float infolist_font_size_rate);
+
   void Reload();
 
   void SetConfigFileName(absl::string_view filename);
@@ -192,6 +198,27 @@ std::shared_ptr<const Config> ConfigHandlerImpl::GetSharedDefaultConfig()
 // update internal data
 void ConfigHandlerImpl::SetConfigInternal(std::shared_ptr<Config> config) {
   config_.store(std::move(config));
+}
+
+// メモリー内設定のフォント サイズ倍率を更新
+void ConfigHandlerImpl::UpdateFontSizeRates(
+    float candidate_font_size_rate,
+    float infolist_font_size_rate) {
+  const auto current = config_.load();
+  if (!current) {
+    return;
+  }
+
+  if (current->candidate_font_size_rate() == candidate_font_size_rate &&
+      current->infolist_font_size_rate() == infolist_font_size_rate) {
+    return;
+  }
+
+  auto updated = std::make_shared<Config>(*current);
+  updated->set_candidate_font_size_rate(candidate_font_size_rate);
+  updated->set_infolist_font_size_rate(infolist_font_size_rate);
+
+  SetConfigInternal(std::move(updated));
 }
 
 void ConfigHandlerImpl::SetConfig(Config config) {
@@ -282,6 +309,14 @@ std::shared_ptr<const Config> ConfigHandler::GetSharedConfig() {
 
 void ConfigHandler::SetConfig(Config config) {
   GetConfigHandlerImpl()->SetConfig(std::move(config));
+}
+
+// メモリー内設定のフォント サイズ倍率を更新
+void ConfigHandler::UpdateFontSizeRates(
+    float candidate_font_size_rate,
+    float infolist_font_size_rate) {
+  GetConfigHandlerImpl()->UpdateFontSizeRates(
+      candidate_font_size_rate, infolist_font_size_rate);
 }
 
 // static

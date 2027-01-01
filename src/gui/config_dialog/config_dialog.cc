@@ -71,6 +71,10 @@
 #include "base/mac/mac_util.h"
 #endif  // __APPLE__
 
+
+#include <QDoubleSpinBox>   // 追加
+
+
 namespace {
 template <typename T>
 void Connect(const QList<T*>& objects, const char* signal,
@@ -249,6 +253,12 @@ ConfigDialog::ConfigDialog()
           SLOT(EnableApplyButton()));
   Connect(findChildren<QSpinBox*>(), SIGNAL(editingFinished()), this,
           SLOT(EnableApplyButton()));
+
+  // 実数スピン ボックス
+  Connect(findChildren<QDoubleSpinBox*>(), SIGNAL(editingFinished()), this,
+          SLOT(EnableApplyButton()));
+
+
   // 'Apply' button is disabled on launching.
   configDialogButtonBox->button(QDialogButtonBox::Apply)->setEnabled(false);
 
@@ -574,6 +584,10 @@ void ConfigDialog::ConvertFromProto(const config::Config& config) {
   SET_CHECKBOX(checkDefaultCheckBox, check_default);
   SET_COMBOBOX(yenSignComboBox, YenSignCharacter, yen_sign_character);
 
+  // 拡張タブ
+  candidateFontSizeRateSpinBox->setValue(config.candidate_font_size_rate());
+  infolistFontSizeRateSpinBox->setValue(config.infolist_font_size_rate());
+
   characterFormEditor->Load(config);
 
 #ifdef __APPLE__
@@ -666,6 +680,10 @@ void ConfigDialog::ConvertToProto(config::Config* config) const {
   config->set_verbose_level(verboseLevelComboBox->currentIndex());
   GET_CHECKBOX(checkDefaultCheckBox, check_default);
   GET_COMBOBOX(yenSignComboBox, YenSignCharacter, yen_sign_character);
+
+  // 拡張タブ
+  config->set_candidate_font_size_rate(candidateFontSizeRateSpinBox->value());
+  config->set_infolist_font_size_rate(infolistFontSizeRateSpinBox->value());
 
   characterFormEditor->Save(config);
 }

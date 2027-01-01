@@ -53,7 +53,8 @@
 #include "win32/tip/tip_text_service.h"
 #include "win32/tip/tip_thread_context.h"
 #include "win32/tip/tip_ui_element_manager.h"
-#include "config/config_handler.h"
+
+#include "config/config_handler.h"  // 追加
 
 namespace mozc {
 namespace win32 {

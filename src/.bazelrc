@@ -94,3 +94,11 @@ test:android_env  --test_tag_filters=-noandroid
 
 ## SFrame relocation errors workaround for GCC 15+ and LLD 19+
 build:no_sframe --copt="-Wa,--gsframe=no" --host_copt="-Wa,--gsframe=no"
+
+## Cドライブにファイルを作らないように変更内容
+startup --output_user_root=I:/work/mozc_resize/.bazel_user_root
+    # Bazel のインストール領域・出力領域を I ドライブに移動
+# common --symlink_prefix=/
+#     # bazel-bin、bazel-out などの便利リンクを作らない
+common --repository_cache=I:/work/mozc_resize/.bazel_repository_cache
+    # 外部リポジトリのダウンロードキャッシュも、I ドライブに明示的に指定

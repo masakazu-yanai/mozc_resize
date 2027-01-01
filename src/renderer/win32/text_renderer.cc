@@ -108,11 +108,8 @@ LOGFONT GetLogFont(
 ) {
   LOGFONT font = GetMessageBoxLogFont(dpi);
 
-  // 候補用：フォントサイズ倍率（100% = 1.0）
-  //constexpr float candidate_font_size_rate = 2.0f;
-
   // 候補用：フォントサイズ倍率適用
-  font.lfHeight = static_cast<LONG>(font.lfHeight * candidate_font_size_rate);```
+  font.lfHeight = static_cast<LONG>(font.lfHeight * candidate_font_size_rate);
 
   switch (type) {
     case TextRenderer::FONTSET_SHORTCUT: {
@@ -138,9 +135,6 @@ LOGFONT GetLogFont(
 
   // TODO(horo): Not only infolist fonts but also candidate fonts
   //             should be created from RendererStyle
-  // 用例用：フォントサイズ倍率（100% = 1.0）
-  //constexpr float infolist_font_size_rate = 2.0f;
-
   const RendererStyle style = GetScaledRendererStyle(dpi);
   const auto& infostyle = style.infolist_style();
   switch (type) {
@@ -278,6 +272,7 @@ class DirectWriteTextRenderer : public TextRenderer {
     }
   }
 
+
   // フォント サイズ比率の設定
   void SetFontSizeRates(
       float candidate_font_size_rate,
@@ -292,6 +287,17 @@ class DirectWriteTextRenderer : public TextRenderer {
 
     OnThemeChanged();
   }
+
+  // 候補のフォント サイズ倍率を返す
+  float GetCandidateFontSizeRate() const override {
+    return candidate_font_size_rate_;
+  }
+
+
+  float GetInfolistFontSizeRate() const override {
+    return infolist_font_size_rate_;
+  }
+
 
   void OnDpiChanged(uint32_t dpi) override {
     if (dpi == dpi_) {

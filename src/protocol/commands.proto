@@ -1444,6 +1444,10 @@ message Output {
     optional string data_version = 2;
   }
   optional VersionInfo server_version = 26;
+
+  // フォントサイズ倍率
+  optional float candidate_font_size_rate = 4000 [default = 2.0];
+  optional float infolist_font_size_rate = 4001 [default = 2.0];
 }
 
 message Command {

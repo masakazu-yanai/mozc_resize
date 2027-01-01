@@ -1,2 +1,4 @@
 USE_BAZEL_VERSION=9.0.2
 BAZELISK_WRAPPER_DIRECTORY=./bazel/bazel_wrapper
+
+BAZELISK_HOME_WINDOWS=I:/work/mozc_resize/.bazelisk_home

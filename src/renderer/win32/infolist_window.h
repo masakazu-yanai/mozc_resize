@@ -103,7 +103,9 @@ class InfolistWindow : public ATL::CWindowImpl<InfolistWindow, ATL::CWindow,
 
  private:
   Size DoPaint(HDC dc);
-  Size DoPaintRow(HDC dc, int row, int ypos);
+
+  // 引数に window_width を追加
+  Size DoPaintRow(HDC dc, int row, int ypos, int window_width);
 
   inline LRESULT OnDestroy(UINT msg_id, WPARAM wparam, LPARAM lparam,
                            BOOL& handled) {

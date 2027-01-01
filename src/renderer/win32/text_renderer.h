@@ -85,10 +85,17 @@ class TextRenderer {
   virtual void OnThemeChanged() = 0;
 
   // フォントサイズ用追加
-  // Sets font size rates and updates font cache.
   virtual void SetFontSizeRates(
       float candidate_font_size_rate,
       float infolist_font_size_rate) = 0;
+
+
+  // 用例のフォント サイズ倍率を返す
+  virtual float GetInfolistFontSizeRate() const = 0;
+
+  // 候補のフォント サイズ倍率を返す
+  virtual float GetCandidateFontSizeRate() const = 0;
+
 
   // If |dpi| differs from the previously seen DPI, updates the stored DPI
   // and rebuilds the font cache. No-op otherwise.

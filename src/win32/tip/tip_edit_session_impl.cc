@@ -59,6 +59,8 @@
 #include "win32/tip/tip_thread_context.h"
 #include "win32/tip/tip_ui_handler.h"
 
+#include "config/config_handler.h"  // 追加
+
 namespace mozc {
 namespace win32 {
 namespace tsf {
@@ -400,6 +402,16 @@ HRESULT UpdatePrivateContext(TipTextService* text_service, ITfContext* context,
     return S_FALSE;
   }
   *private_context->mutable_last_output() = output;
+
+  // サーバーから受け取った最新のフォントサイズ倍率で
+  // TSFプロセス内の共有設定を更新する。
+  if (output.has_candidate_font_size_rate() &&
+      output.has_infolist_font_size_rate()) {
+    config::ConfigHandler::UpdateFontSizeRates(
+        output.candidate_font_size_rate(),
+        output.infolist_font_size_rate());
+  }
+
   if (!output.has_status()) {
     return S_FALSE;
   }

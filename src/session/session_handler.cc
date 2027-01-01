@@ -408,6 +408,12 @@ bool SessionHandler::EvalCommand(commands::Command* command) {
         commands::Output::SESSION_FAILURE);
   }
 
+  // 現在のフォントサイズ倍率をクライアントに返す
+  command->mutable_output()->set_candidate_font_size_rate(
+      config_->candidate_font_size_rate());
+  command->mutable_output()->set_infolist_font_size_rate(
+      config_->infolist_font_size_rate());
+
   stopwatch.Stop();
 
   return is_available_;

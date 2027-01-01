@@ -42,6 +42,11 @@
 #include "renderer/win32/text_renderer.h"
 #include "renderer/win32/window_manager.h"
 
+
+#include <cmath>    // 追加
+#include <memory>   // 追加
+
+
 namespace mozc {
 namespace renderer {
 namespace {
@@ -112,6 +117,17 @@ bool Win32Server::ExecCommand(const commands::RendererCommand& command) {
       window_manager_->HideAllWindows();
       break;
     case commands::RendererCommand::UPDATE:
+
+      // 有効なフォントサイズ倍率が送られてきたら反映する
+      if (command.has_candidate_font_size_rate() &&
+        command.has_infolist_font_size_rate() &&
+        std::isfinite(command.candidate_font_size_rate()) &&
+        std::isfinite(command.infolist_font_size_rate()) &&
+        command.candidate_font_size_rate() > 0.0f &&
+        command.infolist_font_size_rate() > 0.0f) {
+        window_manager_->UpdateFontSizeRates(command);
+      }
+
       if (!command.visible()) {
         window_manager_->HideAllWindows();
       } else if (IsTSFMessage(command)) {

@@ -113,6 +113,31 @@ void WindowManager::DestroyAllWindows() {
   }
 }
 
+
+// ウィンドウの再構築関数
+void WindowManager::RecreateWindows() {
+  // 既存ウィンドウを破棄
+  DestroyAllWindows();
+
+  // ウィンドウ関連オブジェクトを再構築
+  main_window_ = std::make_unique<CandidateWindow>(text_renderer_);
+  cascading_window_ = std::make_unique<CandidateWindow>(text_renderer_);
+  indicator_window_ = std::make_unique<IndicatorWindow>();
+  infolist_window_ = std::make_unique<InfolistWindow>(text_renderer_);
+  layout_manager_ = std::make_unique<LayoutManager>();
+
+  // ウィンドウを初期化
+  Initialize();
+
+  // コマンド送信インターフェースを再設定
+  SetSendCommandInterface(send_command_interface_);
+
+  // 状態を初期化
+  last_position_ = kInvalidMousePosition;
+  candidates_finger_print_ = 0;
+}
+
+
 void WindowManager::HideAllWindows() {
   main_window_->ShowWindow(SW_HIDE);
   cascading_window_->ShowWindow(SW_HIDE);
@@ -126,11 +151,6 @@ void WindowManager::HideAllWindows() {
 void WindowManager::UpdateLayout(const commands::RendererCommand& command) {
   typedef mozc::commands::RendererCommand::ApplicationInfo ApplicationInfo;
 
-  // フォントサイズ倍率を設定
-  text_renderer_->SetFontSizeRates(
-    command.candidate_font_size_rate(),
-    command.infolist_font_size_rate());
-    
   // Hide all UI elements if |command.visible()| is false.
   if (!command.visible()) {
     cascading_window_->ShowWindow(SW_HIDE);
@@ -406,6 +426,27 @@ void WindowManager::UpdateLayout(const commands::RendererCommand& command) {
   }
 }
 
+
+// フォント関係の設定関数
+void WindowManager::UpdateFontSizeRates(
+    const commands::RendererCommand& command) {
+  const float candidate_rate = command.candidate_font_size_rate();
+  const float infolist_rate = command.infolist_font_size_rate();
+
+  // 倍率に変更がなければ何もしない
+  if (text_renderer_->GetCandidateFontSizeRate() == candidate_rate &&
+      text_renderer_->GetInfolistFontSizeRate() == infolist_rate) {
+    return;
+  }
+
+  // フォント情報を更新
+  text_renderer_->SetFontSizeRates(candidate_rate, infolist_rate);
+
+  // ウィンドウ関連オブジェクトを再構築
+  RecreateWindows();
+}
+
+
 bool WindowManager::IsAvailable() const {
   return main_window_->IsWindow() && cascading_window_->IsWindow() &&
          infolist_window_->IsWindow();
@@ -413,6 +454,10 @@ bool WindowManager::IsAvailable() const {
 
 void WindowManager::SetSendCommandInterface(
     client::SendCommandInterface* send_command_interface) {
+
+  // 再構築後に再設定するため、ここで保存
+  send_command_interface_ = send_command_interface;
+
   main_window_->SetSendCommandInterface(send_command_interface);
   cascading_window_->SetSendCommandInterface(send_command_interface);
   infolist_window_->SetSendCommandInterface(send_command_interface);

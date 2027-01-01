@@ -65,6 +65,9 @@ class WindowManager {
       client::SendCommandInterface* send_command_interface);
   void PreTranslateMessage(const MSG& message);
 
+  // フォント関係の設定関数
+  void UpdateFontSizeRates(const commands::RendererCommand& command);
+
  private:
   TextRenderer* text_renderer_;  // Not owned.
   std::unique_ptr<CandidateWindow> main_window_;
@@ -76,6 +79,9 @@ class WindowManager {
   POINT last_position_;
   int candidates_finger_print_;
   DWORD thread_id_;
+
+  // ウィンドウの再構築関数
+  void RecreateWindows();
 };
 
 }  // namespace win32

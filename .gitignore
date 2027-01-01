@@ -75,3 +75,46 @@ MODULE.bazel.lock
 /src/android/resources/res
 /src/android/tests/AndroidManifest.xml
 /src/android/tests/libs/
+
+# ============================================================
+# 追加
+# Local build environment and caches
+# ============================================================
+
+# Bazelisk cache
+/.bazelisk_home/
+
+# Bazel user root and build cache
+/.bazel_user_root/
+
+# Bazel workspace output symlinks
+/src/bazel-bin
+/src/bazel-out
+/src/bazel-testlogs
+/src/bazel-genfiles
+/src/bazel-src
+
+# Local build diagnostics
+/src/clang_include_check.txt
+
+# ビルドログ
+/src/build_retry.txt
+
+# ツール
+/tools
+
+# キャッシュ
+.bazel_repository_cache/
+
+# テキスト
+*.txt
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.bak
+*~
+Thumbs.db
+Desktop.ini
+
